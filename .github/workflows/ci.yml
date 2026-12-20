@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: node --test test/
+      - name: Check syntax of the page scripts
+        run: for f in app.js example.js redraw.js avif-worker.js; do node --check "$f"; done
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude localhost --exclude 'gitguy268\.github\.io/picoglyph' --exclude 'github\.com/Gitguy268/picoglyph/(issues/new|security/advisories/new)' README.md FORMAT.md CONTRIBUTING.md SECURITY.md NOTICE

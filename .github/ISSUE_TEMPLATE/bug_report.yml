@@ -1,0 +1,18 @@
+name: Something went wrong
+description: A picture or file that does not come back well, or a page that does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you got. Add the text or link if you can share it; issues are public.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 160 on a Pixel 9
+    validations:
+      required: true

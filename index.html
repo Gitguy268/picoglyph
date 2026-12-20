@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>picoglyph: a picture in a piece of text</title>
+<meta name="description" content="Turn a picture or small file into a few thousand characters of text. Send it as a link, and any modern browser turns it back. Nothing is uploaded.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>picoglyph</h1>
+  <p>Keep a picture or a small file in a piece of text.</p>
+</header>
+
+<main>
+  <section id="make" class="make" aria-label="Make or open a text">
+    <div class="drop">
+      <label for="file"><strong>Choose a picture or file</strong> or drop it anywhere</label>
+      <input id="file" type="file">
+    </div>
+    <div class="length">
+      <label for="length">Longest text</label>
+      <input id="length" type="range" min="1000" max="8000" step="500" value="3000">
+      <output id="length-value" for="length">3,000 characters</output>
+    </div>
+    <div class="open">
+      <label for="paste">Open a text or link you received</label>
+      <textarea id="paste" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste it here"></textarea>
+    </div>
+  </section>
+
+  <p id="status" role="status">Loading. If this stays here, double-click start.command instead of index.html.</p>
+
+  <section id="result" hidden aria-label="Result">
+    <figure class="picture">
+      <div id="back"></div>
+      <figcaption>
+        <p id="back-note"></p>
+        <p class="actions">
+          <a id="save" class="button" download>Save</a>
+          <button id="compare" type="button" aria-pressed="false" hidden>Show the original</button>
+        </p>
+      </figcaption>
+    </figure>
+    <figure class="text">
+      <div class="block"><p id="text" aria-hidden="true"></p></div>
+      <figcaption>
+        <p id="text-note"></p>
+        <p class="actions">
+          <button id="copy-link" type="button">Copy link</button>
+          <button id="copy-text" type="button">Copy text</button>
+        </p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="about" class="about">
+    <div>
+      <h2>Pictures come back as a close copy</h2>
+      <p>The text holds a tiny version of the picture. Your device redraws it at up to 1024 pixels with a small AI model. Large shapes and colours survive. Small faces and small print can change or disappear, so don't use it for documents.</p>
+    </div>
+    <div>
+      <h2>Files come back exactly</h2>
+      <p>Notes, code, SVG and other files that compress well fit. PDF, MP3, ZIP and video are already compressed and almost never do. If a file needs more characters than you allow, the page tells you how many.</p>
+    </div>
+    <div>
+      <h2>Nothing is uploaded</h2>
+      <p>The link itself contains the picture or file, after the # sign, and browsers don't send that part to a server. Anyone who has the link can open it.</p>
+    </div>
+  </section>
+</main>
+
+<footer><a href="https://github.com/Gitguy268/picoglyph">Source code</a> <a href="https://github.com/Gitguy268/picoglyph/blob/main/FORMAT.md">The format</a></footer>
+</body>
+</html>

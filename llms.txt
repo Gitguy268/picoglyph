@@ -1,0 +1,7 @@
+# picoglyph
+
+> A static web page and a small JavaScript library that turn a picture or small file into a few thousand characters of base64url text and back. Pictures are stored as a tiny AVIF and redrawn with a 1.1 MB AI model on WebGPU, so they come back as a close copy. Files come back exactly. Nothing is uploaded.
+
+- [Source](https://github.com/Gitguy268/picoglyph)
+- [README](https://github.com/Gitguy268/picoglyph/blob/main/README.md)
+- [The format](https://github.com/Gitguy268/picoglyph/blob/main/FORMAT.md)
